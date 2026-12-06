@@ -36,7 +36,7 @@ export function MenuSection({ onAddToCart }: MenuSectionProps) {
 
   return (
     <section id="menu" className="bg-[#140E0A] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-[340px]">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
@@ -69,10 +69,10 @@ export function MenuSection({ onAddToCart }: MenuSectionProps) {
             return (
               <motion.article
                 key={drink.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: index * 0.07 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, delay: index * 0.05 }}
                 className={`group flex flex-col overflow-hidden rounded-3xl border border-[#D49B63]/14 bg-[#1C140F] transition-all duration-300 hover:-translate-y-1 hover:border-[#D49B63]/45 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)] ${colSpanClass}`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#0B0705]">

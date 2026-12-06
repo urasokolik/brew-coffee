@@ -28,7 +28,7 @@ export function PromoBanner() {
 
   return (
     <section id="promo" className="bg-[#0B0705] py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-[340px]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
