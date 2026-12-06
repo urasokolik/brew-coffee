@@ -41,7 +41,7 @@ export function App() {
   const cartCount = cart.reduce((sum, e) => sum + e.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#0B0705] text-[#F5ECE2]">
+    <div className="min-h-screen overflow-x-clip bg-[#0B0705] text-[#F5ECE2]">
       <Header
         onOpenBooking={() => setBookingOpen(true)}
         onOpenCart={() => setCartOpen(true)}
