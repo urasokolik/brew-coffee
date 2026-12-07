@@ -126,73 +126,102 @@ function createSleeveTexture(): THREE.CanvasTexture {
 
 function createLatteArtTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d')!;
-  const cx = 256;
-  const cy = 256;
+  const cx = 512;
+  const cy = 512;
 
-  // Rich golden-brown espresso crema base
-  const cremaGrad = ctx.createRadialGradient(cx, cy, 30, cx, cy, 256);
-  cremaGrad.addColorStop(0, '#B97841');
-  cremaGrad.addColorStop(0.55, '#9A5B2A');
-  cremaGrad.addColorStop(0.88, '#6B3A18');
-  cremaGrad.addColorStop(1, '#4A250E');
+  // Rich golden-caramel espresso crema base (matching the photo)
+  const cremaGrad = ctx.createRadialGradient(cx, cy, 40, cx, cy, 512);
+  cremaGrad.addColorStop(0, '#C78A4B');
+  cremaGrad.addColorStop(0.55, '#B27235');
+  cremaGrad.addColorStop(0.85, '#8F5422');
+  cremaGrad.addColorStop(1, '#6E3D16');
   ctx.fillStyle = cremaGrad;
-  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillRect(0, 0, 1024, 1024);
 
-  // Subtle crema micro-bubbles around rim
-  ctx.strokeStyle = 'rgba(245, 220, 190, 0.16)';
-  ctx.lineWidth = 6;
+  // Subtle crema ring highlight near paper rim
+  ctx.strokeStyle = 'rgba(245, 224, 195, 0.22)';
+  ctx.lineWidth = 10;
   ctx.beginPath();
-  ctx.arc(cx, cy, 232, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 486, 0, Math.PI * 2);
   ctx.stroke();
 
-  // Milk foam rosetta leaves (layered symmetrically)
-  const drawLeaf = (y: number, w: number, h: number, tilt: number) => {
+  // Helper to draw a smooth heart lobe shape converging to a pointed bottom tip
+  const drawHeartLayer = (
+    scale: number,
+    yOffset: number,
+    fillStyle: string | CanvasGradient
+  ) => {
     ctx.save();
-    ctx.translate(cx, y);
-    ctx.rotate(tilt);
-    const foamGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, w);
-    foamGrad.addColorStop(0, '#FFFDF9');
-    foamGrad.addColorStop(0.75, '#F5E7D6');
-    foamGrad.addColorStop(1, 'rgba(245, 231, 214, 0.25)');
-    ctx.fillStyle = foamGrad;
+    ctx.translate(cx, cy + yOffset);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = fillStyle;
     ctx.beginPath();
-    ctx.ellipse(0, 0, w, h, 0, 0, Math.PI * 2);
+    // Pointed bottom tip of the heart
+    ctx.moveTo(0, 320);
+    // Left curve up to rounded left lobe
+    ctx.bezierCurveTo(-190, 220, -340, 60, -310, -120);
+    ctx.bezierCurveTo(-285, -260, -120, -295, 0, -145);
+    // Right rounded lobe down to bottom tip
+    ctx.bezierCurveTo(120, -295, 285, -260, 310, -120);
+    ctx.bezierCurveTo(340, 60, 190, 220, 0, 320);
+    ctx.closePath();
     ctx.fill();
+
     ctx.restore();
   };
 
-  // Bottom heart/tulip base
-  drawLeaf(330, 88, 54, 0);
-  drawLeaf(282, 108, 46, 0);
-  drawLeaf(236, 98, 40, 0);
-  drawLeaf(194, 82, 34, 0);
-  drawLeaf(156, 62, 28, 0);
+  // Layered concentric ripples of white microfoam & golden caramel crema
+  const layers = [
+    { scale: 1.0, y: 12, color: '#FAF3E8' },
+    { scale: 0.88, y: 26, color: '#BA7A3B' },
+    { scale: 0.77, y: 38, color: '#FCF7EF' },
+    { scale: 0.65, y: 50, color: '#B57436' },
+    { scale: 0.54, y: 60, color: '#FFFDF9' },
+    { scale: 0.42, y: 70, color: '#AD6B2E' },
+    { scale: 0.31, y: 78, color: '#FFFDF9' },
+    { scale: 0.19, y: 84, color: '#9E5D23' },
+    { scale: 0.1, y: 88, color: '#FFFDF9' },
+  ];
 
-  // Top heart crown
+  // Slight organic rotation like a real barista free-pour
   ctx.save();
-  ctx.translate(cx, 118);
-  ctx.fillStyle = '#FFFDF9';
-  ctx.beginPath();
-  ctx.arc(-18, 0, 22, 0, Math.PI * 2);
-  ctx.arc(18, 0, 22, 0, Math.PI * 2);
-  ctx.moveTo(-38, 6);
-  ctx.lineTo(0, 46);
-  ctx.lineTo(38, 6);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  ctx.translate(cx, cy);
+  ctx.rotate(-0.18);
+  ctx.translate(-cx, -cy);
 
-  // Center pour pull-through line
-  ctx.strokeStyle = '#9E5E2C';
-  ctx.lineWidth = 5;
+  for (const layer of layers) {
+    drawHeartLayer(layer.scale, layer.y, layer.color);
+  }
+
+  // Soft pull-through cleft at the top of the heart
+  const cleftGrad = ctx.createLinearGradient(cx, cy - 220, cx, cy - 40);
+  cleftGrad.addColorStop(0, '#9E5D23');
+  cleftGrad.addColorStop(1, 'rgba(158, 93, 35, 0)');
+  ctx.strokeStyle = cleftGrad;
+  ctx.lineWidth = 10;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(cx, 118);
-  ctx.lineTo(cx, 365);
+  ctx.moveTo(cx, cy - 230);
+  ctx.lineTo(cx, cy - 55);
   ctx.stroke();
+
+  ctx.restore();
+
+  // Delicate microfoam sheen around edges
+  for (let i = 0; i < 90; i++) {
+    const angle = (i * 137.5 * Math.PI) / 180;
+    const r = 380 + (i % 7) * 16;
+    const bx = cx + Math.cos(angle) * r;
+    const by = cy + Math.sin(angle) * r;
+    ctx.fillStyle = 'rgba(255, 244, 226, 0.12)';
+    ctx.beginPath();
+    ctx.arc(bx, by, 2 + (i % 3), 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -305,15 +334,15 @@ export function HeroScrollytelling({ onOpenBooking }: HeroScrollytellingProps) {
 
     // 2. Latte Art Coffee Surface inside the cup!
     const latteTex = createLatteArtTexture();
-    const coffeeGeo = new THREE.CircleGeometry(0.91, 64);
+    const coffeeGeo = new THREE.CircleGeometry(0.92, 64);
     const coffeeMat = new THREE.MeshStandardMaterial({
       map: latteTex,
-      roughness: 0.28,
-      metalness: 0.05,
+      roughness: 0.26,
+      metalness: 0.04,
     });
     const coffeeSurface = new THREE.Mesh(coffeeGeo, coffeeMat);
     coffeeSurface.rotation.x = -Math.PI / 2;
-    coffeeSurface.position.y = 1.04;
+    coffeeSurface.position.y = 1.13;
     cupGroup.add(coffeeSurface);
 
     // 3. Dark Chocolate Sleeve
@@ -400,7 +429,7 @@ export function HeroScrollytelling({ onOpenBooking }: HeroScrollytellingProps) {
       const openPhase = Math.max(0, Math.min(1, (smoothProgress - 0.56) / 0.28));
       const tiltZ =
         Math.sin(Math.min(0.6, smoothProgress) * Math.PI * 2.5) * -0.18 * (1 - openPhase);
-      const pitchX = 0.08 + openPhase * 0.82;
+      const pitchX = 0.08 + openPhase * 0.96;
 
       // Lid opens & floats upward/away during openPhase
       lidGroup.position.y = openPhase * 2.6;
