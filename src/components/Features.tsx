@@ -27,8 +27,8 @@ const FEATURES = [
 export function Features() {
   return (
     <section id="features" className="border-y border-[#D49B63]/12 bg-[#140E0A] py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-[340px]">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {FEATURES.map((item, idx) => {
             const Icon = item.icon;
             return (

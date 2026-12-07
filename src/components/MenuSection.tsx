@@ -36,7 +36,7 @@ export function MenuSection({ onAddToCart }: MenuSectionProps) {
 
   return (
     <section id="menu" className="bg-[#140E0A] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-[340px]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">

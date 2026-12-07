@@ -25,7 +25,7 @@ export function Contacts() {
 
   return (
     <section id="contacts" className="border-t border-[#D49B63]/12 bg-[#140E0A] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-[340px]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-xl">
           <h2 className="font-display text-4xl font-medium tracking-tight text-[#F5ECE2] sm:text-5xl">
             Ждём вас на чашку кофе

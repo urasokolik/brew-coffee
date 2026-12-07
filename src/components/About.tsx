@@ -7,8 +7,8 @@ export function About() {
 
   return (
     <section id="about" className="bg-[#0B0705] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-[340px]">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Interior Photograph */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}

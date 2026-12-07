@@ -4,10 +4,9 @@ import { BookingModal } from './components/BookingModal';
 import { CartDrawer, type CartEntry } from './components/CartDrawer';
 import { Contacts } from './components/Contacts';
 import { Features } from './components/Features';
-import { FloatingCoffeeCup } from './components/FloatingCoffeeCup';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { HeroScrollytelling } from './components/HeroScrollytelling';
 import { MenuSection } from './components/MenuSection';
 import { PromoBanner } from './components/PromoBanner';
 import type { DrinkItem } from './data/menu';
@@ -43,7 +42,6 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#0B0705] text-[#F5ECE2]">
-      <FloatingCoffeeCup />
       <Header
         onOpenBooking={() => setBookingOpen(true)}
         onOpenCart={() => setCartOpen(true)}
@@ -51,7 +49,7 @@ export function App() {
       />
 
       <main>
-        <Hero onOpenBooking={() => setBookingOpen(true)} />
+        <HeroScrollytelling onOpenBooking={() => setBookingOpen(true)} />
         <Features />
         <About />
         <MenuSection onAddToCart={handleAddToCart} />
